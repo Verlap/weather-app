@@ -63,6 +63,19 @@ export const NombreLargo: Story = {
   },
 };
 
+/** Durante los 400 ms de espera aun no se ha buscado: no se muestra ningun mensaje. */
+export const EsperandoParaBuscar: Story = {
+  beforeEach() {
+    mocked(searchCity).mockResolvedValue([]);
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await userEvent.type(canvas.getByRole("searchbox"), "Xy");
+    await expect(canvas.queryByText(/No encontramos esa ciudad/)).not.toBeInTheDocument();
+    await expect(await canvas.findByText(/No encontramos esa ciudad/)).toBeInTheDocument();
+  },
+};
+
 export const Buscando: Story = {
   beforeEach() {
     // Nunca resuelve: queda en "Buscando…".
