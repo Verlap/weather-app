@@ -46,6 +46,7 @@ bun run storybook        # http://localhost:6006
 - React 19, TypeScript 7 y Vite 8.
 - Storybook 11 con `addon-docs` y `addon-a11y`.
 - Oxlint para el lint.
+- Vitest para los tests unitarios de las funciones puras.
 - Open-Meteo (pronóstico, geocodificación y calidad del aire).
 - [Weather Icons](https://erikflowers.github.io/weather-icons/) y la fuente Poppins (`@fontsource/poppins`).
 - Bun como gestor de paquetes. Desplegada en Vercel.
@@ -72,6 +73,7 @@ bun install
 bun run dev              # http://localhost:5173
 bun run build            # revisión de tipos (tsc -b) y build de producción
 bun run lint             # oxlint
+bun run test             # tests unitarios (Vitest)
 bun run storybook        # http://localhost:6006
 ```
 
