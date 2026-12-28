@@ -50,7 +50,19 @@ export const DespuesDelAtardecerSinManana: Story = {
   args: { tomorrow: undefined },
 };
 
-/** Zonas polares: la API puede no traer amanecer ni atardecer. */
+/** Reikiavik en junio, 14:00: el sol se pone pasada la medianoche. */
+export const AtardecerTrasMedianoche: Story = {
+  args: {
+    today: { ...daily[0], date: "2026-06-21", sunrise: "2026-06-21T02:57", sunset: "2026-06-22T00:02" },
+    tomorrow: { ...daily[1], date: "2026-06-22", sunrise: "2026-06-22T02:57", sunset: "2026-06-23T00:02" },
+    timeZone: "Atlantic/Reykjavik",
+  },
+  beforeEach() {
+    mocked(useNow).mockReturnValue(new Date("2026-06-21T14:00:00Z"));
+  },
+};
+
+/** La API puede no traer amanecer ni atardecer. */
 export const SinDatos: Story = {
   args: { today: { ...daily[0], sunrise: null, sunset: null } },
 };
