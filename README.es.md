@@ -4,7 +4,7 @@
 
 Busca una ciudad y mira su clima actual, las próximas horas y los próximos 7 días, sobre un fondo animado que cambia según el cielo. Hecha con React 19, TypeScript y Vite, con cada componente documentado en Storybook.
 
-**Demo en vivo:** <https://wheater-app-gold.vercel.app>
+**Demo en vivo:** <https://weather-app-mmesa.vercel.app/>
 
 ![La app mostrando Tokio despejado: 13°, las próximas horas y el pronóstico de 7 días](public/og.jpg)
 
