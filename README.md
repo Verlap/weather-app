@@ -4,7 +4,7 @@
 
 Search for a city and see its current weather, the next hours and the next 7 days, over an animated background that changes with the sky. Built with React 19, TypeScript and Vite, with every component documented in Storybook. The user interface is in Spanish.
 
-**Live demo:** <https://wheater-app-gold.vercel.app>
+**Live demo:** <https://weather-app-mmesa.vercel.app/>
 
 ![The app showing Tokyo with a clear sky: 13°, the next hours and the 7-day forecast](public/og.jpg)
 
