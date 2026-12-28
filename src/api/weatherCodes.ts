@@ -24,11 +24,11 @@ export const WMO_CODES: Record<number, string> = {
   82: "Chubascos violentos",
   85: "Chubascos de nieve ligeros",
   86: "Chubascos de nieve fuertes",
-  95: "Tormenta electrica",
+  95: "Tormenta eléctrica",
   96: "Tormenta con granizo ligero",
   97: "Tormenta fuerte",
   99: "Tormenta con granizo fuerte",
 };
 
 export const describeWeather = (code: number | null | undefined) =>
-  code == null ? "Sin datos" : (WMO_CODES[code] ?? `Codigo ${code}`);
+  code == null ? "Sin datos" : (WMO_CODES[code] ?? `Código ${code}`);

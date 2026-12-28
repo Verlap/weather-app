@@ -62,7 +62,7 @@ const preview: Preview = {
   },
   globalTypes: {
     weatherCode: {
-      description: "Clima del fondo (codigo WMO)",
+      description: "Clima del fondo (código WMO)",
       toolbar: {
         title: "Clima",
         icon: "cloud",
@@ -71,7 +71,7 @@ const preview: Preview = {
       },
     },
     time: {
-      description: "Dia o noche",
+      description: "Día o noche",
       toolbar: {
         title: "Momento",
         icon: "sun",

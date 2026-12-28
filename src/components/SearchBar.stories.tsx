@@ -101,11 +101,11 @@ export const SinResultados: Story = {
 
 export const ErrorDeApi: Story = {
   beforeEach() {
-    mocked(searchCity).mockRejectedValue(new Error("Open-Meteo: Limite de llamadas excedido, intenta en unos minutos"));
+    mocked(searchCity).mockRejectedValue(new Error("Open-Meteo: Límite de llamadas excedido, intenta en unos minutos"));
   },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await userEvent.type(canvas.getByRole("searchbox"), "Santiago");
-    await expect(await canvas.findByRole("alert")).toHaveTextContent(/Limite de llamadas/);
+    await expect(await canvas.findByRole("alert")).toHaveTextContent(/Límite de llamadas/);
   },
 };
