@@ -180,21 +180,20 @@ a {
 .search__result {
   display: flex;
   flex-direction: column;
-  width: 100%;
   padding: var(--space-1) 0.75rem;
-  font: inherit;
-  text-align: start;
-  color: inherit;
-  background: none;
-  border: 0;
   border-radius: var(--radius-inner);
   cursor: pointer;
   overflow-wrap: anywhere; /* nombres largos sin espacios no deben salirse del popover */
 }
 
 .search__result:hover,
-.search__result:focus-visible {
+.search__result[aria-selected="true"] {
   background: var(--glass-strong);
+}
+
+.search__result[aria-selected="true"] {
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
 }
 
 .search__name {

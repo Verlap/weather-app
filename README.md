@@ -10,7 +10,7 @@ Search for a city and see its current weather, the next hours and the next 7 day
 
 ## What it does
 
-- **City search** with debounced geocoding, keyboard support (`Escape` clears the field) and results announced to screen readers.
+- **City search** with debounced geocoding, keyboard support (arrow keys move through the results, `Enter` selects and `Escape` clears the field) and results announced to screen readers.
 - **Current weather**: temperature, condition, humidity, wind, and the city's local date and time.
 - **Next hours** and a **7-day forecast** with highs, lows and conditions.
 - **Details panel**: feels-like temperature, max UV index with its level, chance of rain, rain today, pressure, wind with direction and gusts, and air quality (AQI) on a visual scale.

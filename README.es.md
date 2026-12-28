@@ -10,7 +10,7 @@ Busca una ciudad y mira su clima actual, las próximas horas y los próximos 7 d
 
 ## Qué hace
 
-- **Búsqueda de ciudades** con geocodificación con debounce, soporte de teclado (`Escape` limpia el campo) y resultados anunciados a lectores de pantalla.
+- **Búsqueda de ciudades** con geocodificación con debounce, soporte de teclado (las flechas recorren los resultados, `Enter` elige y `Escape` limpia el campo) y resultados anunciados a lectores de pantalla.
 - **Clima actual**: temperatura, condición, humedad, viento, y la fecha y hora local de la ciudad.
 - **Próximas horas** y **pronóstico de 7 días** con máximas, mínimas y condición.
 - **Panel de detalles**: sensación térmica, UV máximo con su nivel, probabilidad de lluvia, lluvia del día, presión, viento con dirección y ráfagas, y calidad del aire (AQI) en una escala visual.
