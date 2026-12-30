@@ -31,18 +31,22 @@ export const placeName = (city: { name: string; admin1?: string; country?: strin
 /** "18:00" a partir de una hora local ISO ("2026-12-03T18:00"). */
 export const formatHour = (isoLocal: string) => isoLocal.slice(11, 16);
 
-/** Minutos desde medianoche de una hora local ISO. */
-export const minutesOf = (isoLocal: string) => {
-  const [h, m] = isoLocal.slice(11, 16).split(":").map(Number);
-  return h * 60 + m;
-};
+/** Hora local ISO como minutos absolutos: permite comparar y restar entre dias distintos. */
+export const localMinutes = (isoLocal: string) => Date.parse(`${isoLocal}Z`) / 60_000;
 
-/** Minutos desde medianoche, ahora, en la zona horaria de la ciudad. */
-export const localMinutesNow = (timeZone: string, now = new Date()) => {
-  const parts = new Intl.DateTimeFormat("en-GB", { timeZone, hour: "2-digit", minute: "2-digit", hourCycle: "h23" })
-    .formatToParts(now);
-  const get = (type: string) => Number(parts.find((p) => p.type === type)?.value ?? 0);
-  return get("hour") * 60 + get("minute");
+/** Fecha y hora actuales en la zona horaria de la ciudad, en el formato de Open-Meteo ("2026-12-03T18:00"). */
+export const localIsoNow = (timeZone: string, now = new Date()) => {
+  const parts = new Intl.DateTimeFormat("en-GB", {
+    timeZone,
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit",
+    hourCycle: "h23",
+  }).formatToParts(now);
+  const get = (type: string) => parts.find((p) => p.type === type)?.value;
+  return `${get("year")}-${get("month")}-${get("day")}T${get("hour")}:${get("minute")}`;
 };
 
 const CARDINALS = ["N", "NE", "E", "SE", "S", "SO", "O", "NO"];

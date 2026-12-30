@@ -111,7 +111,7 @@ a {
   grid-template-areas:
     "now"
     "hours"
-    "days"
+    "side"
     "details";
   align-items: start;
   width: 100%;
@@ -123,10 +123,18 @@ a {
   .app__main {
     grid-template-columns: minmax(15rem, 1fr) minmax(0, 2fr) minmax(17rem, 1fr);
     grid-template-areas:
-      "days now details"
-      "days hours details";
+      "side now details"
+      "side hours details";
     align-items: center;
   }
+}
+
+/* Columna izquierda: que llevar y, debajo, los proximos dias. */
+.app__side {
+  grid-area: side;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
 }
 
 /* ---------- Busqueda ---------- */
@@ -180,21 +188,20 @@ a {
 .search__result {
   display: flex;
   flex-direction: column;
-  width: 100%;
   padding: var(--space-1) 0.75rem;
-  font: inherit;
-  text-align: start;
-  color: inherit;
-  background: none;
-  border: 0;
   border-radius: var(--radius-inner);
   cursor: pointer;
   overflow-wrap: anywhere; /* nombres largos sin espacios no deben salirse del popover */
 }
 
 .search__result:hover,
-.search__result:focus-visible {
+.search__result[aria-selected="true"] {
   background: var(--glass-strong);
+}
+
+.search__result[aria-selected="true"] {
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
 }
 
 .search__name {
@@ -320,10 +327,6 @@ a {
 }
 
 /* Proximos dias */
-
-.days {
-  grid-area: days;
-}
 
 .day {
   position: relative; /* contiene los textos ocultos dentro del scroll horizontal */
@@ -497,6 +500,64 @@ a {
   min-height: 1.25rem;
   font-size: 0.75rem;
   color: var(--cold);
+}
+
+/* Que llevar (columna izquierda, encima de los proximos dias) */
+
+.outfit {
+  min-width: 0;
+  padding-block: var(--space-2);
+}
+
+.outfit__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 var(--space-2);
+  margin-bottom: 0.75rem;
+}
+
+.outfit__header .panel__title {
+  margin-bottom: 0;
+  font-size: var(--step-0);
+}
+
+.outfit__period,
+.outfit__reason,
+.outfit__empty {
+  font-size: var(--step--1);
+  color: var(--ink-soft);
+}
+
+.outfit__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: 0.75rem var(--space-2);
+}
+
+.outfit__item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.outfit__icon {
+  flex: none;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0.5rem;
+  border-radius: var(--radius-inner);
+  background: var(--glass);
+}
+
+.outfit__name {
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.outfit__reason {
+  line-height: 1.35;
 }
 
 /* Sol */

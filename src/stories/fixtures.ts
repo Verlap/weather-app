@@ -111,3 +111,20 @@ export const air = (usAqi: number | null, pm25: number | null = 12.4): AirQualit
   pm25,
   fetchedAt: FIXED_NOW.getTime(),
 });
+
+/** Pronostico con el mismo clima todas las horas, para probar que llevar en cada caso. */
+export const steadyForecast = (weather: {
+  code: number;
+  temperature: number;
+  rainProbability?: number;
+  windGusts?: number;
+  uvMax?: number;
+}): Forecast => {
+  const { code, temperature, rainProbability = 0, windGusts = 10, uvMax = 1 } = weather;
+  return {
+    ...forecast,
+    current: { ...forecast.current, code, temperature, apparentTemperature: temperature, windGusts },
+    daily: daily.map((d) => ({ ...d, code, uvMax })),
+    hourly: hourly.map((h) => ({ ...h, code, temperature, rainProbability })),
+  };
+};

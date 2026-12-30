@@ -1,4 +1,3 @@
-import { describeWeather } from "../api/weatherCodes";
 import { getScene } from "../weather/scenes";
 
 interface Props {
@@ -7,14 +6,8 @@ interface Props {
   className?: string;
 }
 
-/** Icono de Weather Icons para un codigo WMO, con descripcion accesible. */
+/** Icono decorativo para un codigo WMO: quien lo usa pone el texto del clima al lado. */
 export function WeatherIcon({ code, isDay = true, className }: Props) {
   const { icon } = getScene(code, isDay);
-  return (
-    <i
-      className={["wi", icon, className].filter(Boolean).join(" ")}
-      role="img"
-      aria-label={describeWeather(code)}
-    />
-  );
+  return <i className={["wi", icon, className].filter(Boolean).join(" ")} aria-hidden />;
 }

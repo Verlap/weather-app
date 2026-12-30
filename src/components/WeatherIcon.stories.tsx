@@ -29,7 +29,7 @@ export const Tormenta: Story = {
   globals: { weatherCode: "95" },
 };
 
-/** Sin dato o codigo desconocido: muestra "N/A" y lo anuncia como "Sin datos". */
+/** Sin dato o codigo desconocido: muestra "N/A". */
 export const SinDatos: Story = {
   args: { code: null },
 };

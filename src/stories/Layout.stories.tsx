@@ -4,6 +4,7 @@ import { CurrentWeather } from "../components/CurrentWeather";
 import { DailyForecast } from "../components/DailyForecast";
 import { type AirState, DetailsPanel } from "../components/DetailsPanel";
 import { HourlyStrip } from "../components/HourlyStrip";
+import { OutfitPanel } from "../components/OutfitPanel";
 import { SearchBar } from "../components/SearchBar";
 import { air, forecast, santiago } from "./fixtures";
 
@@ -22,7 +23,10 @@ function Screen({ airState }: { airState: AirState }) {
           </h2>
           <HourlyStrip hours={forecast.hourly} />
         </section>
-        <DailyForecast days={forecast.daily} />
+        <div className="app__side">
+          <OutfitPanel forecast={forecast} />
+          <DailyForecast days={forecast.daily} />
+        </div>
         <DetailsPanel forecast={forecast} air={airState} />
       </main>
       <Attribution />

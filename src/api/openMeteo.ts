@@ -20,7 +20,7 @@ async function getJson<T>(url: string, signal?: AbortSignal): Promise<T> {
   if (!res.ok || body?.error) {
     const reason =
       res.status === 429
-        ? "Limite de llamadas excedido, intenta en unos minutos"
+        ? "Límite de llamadas excedido, intenta en unos minutos"
         : (body?.reason ?? res.statusText);
     throw new OpenMeteoError(`Open-Meteo: ${reason}`, res.status);
   }
