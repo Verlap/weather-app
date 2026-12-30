@@ -5,11 +5,13 @@ const DEBOUNCE_MS = 400;
 const MIN_QUERY = 2;
 
 /** Ultima busqueda lanzada; mientras `name` no sea lo escrito, aun no se ha buscado. */
-interface Search {
-  name: string;
-  phase: "searching" | "done" | "error";
-  error?: string;
-}
+type Search = { name: string } & (
+  | { phase: "searching" }
+  | { phase: "done"; results: GeoResult[] }
+  | { phase: "error"; error: string }
+);
+
+const NO_RESULTS: GeoResult[] = [];
 
 interface Props {
   onSelect: (city: GeoResult) => void;
@@ -18,10 +20,11 @@ interface Props {
 
 export function SearchBar({ onSelect, autoFocus }: Props) {
   const [query, setQuery] = useState("");
-  const [results, setResults] = useState<GeoResult[]>([]);
   const [search, setSearch] = useState<Search | null>(null);
   /** Resultado resaltado con las flechas; -1 si ninguno. El foco no sale del campo. */
   const [active, setActive] = useState(-1);
+  /** La lista solo se ve con el foco en el campo: al salir (Tab o clic afuera) se cierra. */
+  const [open, setOpen] = useState(false);
   const listId = useId();
   const optionId = (index: number) => `${listId}-option-${index}`;
   const name = query.trim();
@@ -35,9 +38,8 @@ export function SearchBar({ onSelect, autoFocus }: Props) {
       try {
         const found = await searchCity(name, { signal: controller.signal });
         if (controller.signal.aborted) return;
-        setResults(found);
         setActive(-1);
-        setSearch({ name, phase: "done" });
+        setSearch({ name, phase: "done", results: found });
       } catch (err) {
         if (!controller.signal.aborted) setSearch({ name, phase: "error", error: (err as Error).message });
       }
@@ -52,11 +54,13 @@ export function SearchBar({ onSelect, autoFocus }: Props) {
     setQuery(next);
     setActive(-1);
     // Con menos de MIN_QUERY caracteres no se busca: olvidar la busqueda anterior.
-    if (next.trim().length < MIN_QUERY) {
-      setResults([]);
-      setSearch(null);
-    }
+    if (next.trim().length < MIN_QUERY) setSearch(null);
   };
+
+  // null: todavia no se busca lo escrito (espera del debounce), asi que no hay nada que mostrar.
+  // Tampoco los resultados de la busqueda anterior, para no elegir una ciudad que ya no corresponde.
+  const current = open && search?.name === name ? search : null;
+  const results = current?.phase === "done" ? current.results : NO_RESULTS;
 
   const select = (city: GeoResult) => {
     onSelect(city);
@@ -80,12 +84,10 @@ export function SearchBar({ onSelect, autoFocus }: Props) {
     }
   };
 
-  // "idle": todavia no se busca lo escrito (espera del debounce), asi que no hay nada que informar.
-  const phase = search?.name === name ? search.phase : "idle";
   let status: string | null = null;
-  if (phase === "searching") status = "Buscando…";
-  else if (phase === "error") status = search?.error ?? null;
-  else if (phase === "done" && results.length === 0) status = "No encontramos esa ciudad. Revisa cómo está escrita.";
+  if (current?.phase === "searching") status = "Buscando…";
+  else if (current?.phase === "error") status = current.error;
+  else if (current?.phase === "done" && results.length === 0) status = "No encontramos esa ciudad. Revisa cómo está escrita.";
 
   return (
     <div className="search">
@@ -99,6 +101,11 @@ export function SearchBar({ onSelect, autoFocus }: Props) {
         value={query}
         onChange={(e) => changeQuery(e.target.value)}
         onKeyDown={onKeyDown}
+        onFocus={() => setOpen(true)}
+        onBlur={() => {
+          setOpen(false);
+          setActive(-1);
+        }}
         placeholder="Buscar ciudad"
         autoComplete="off"
         autoFocus={autoFocus}
@@ -109,9 +116,10 @@ export function SearchBar({ onSelect, autoFocus }: Props) {
         aria-activedescendant={results[active] ? optionId(active) : undefined}
       />
       {(status || results.length > 0) && (
-        <div className="search__popover">
+        // Sin preventDefault, el clic le quita el foco al campo y la lista se cierra antes de elegir.
+        <div className="search__popover" onMouseDown={(e) => e.preventDefault()}>
           {status && (
-            <p className="search__status" role={phase === "error" ? "alert" : "status"}>
+            <p className="search__status" role={current?.phase === "error" ? "alert" : "status"}>
               {status}
             </p>
           )}
@@ -135,7 +143,7 @@ export function SearchBar({ onSelect, autoFocus }: Props) {
         </div>
       )}
       <span className="visually-hidden" aria-live="polite">
-        {phase === "done" && results.length > 0
+        {results.length > 0
           ? `${results.length} ${results.length === 1 ? "resultado" : "resultados"}`
           : ""}
       </span>

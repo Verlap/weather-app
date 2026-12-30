@@ -69,6 +69,43 @@ export const ElegirConTeclado: Story = {
   },
 };
 
+/** Al salir del campo con Tab la lista se cierra; al volver, se muestra otra vez. */
+export const CerrarAlSalir: Story = {
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const input = canvas.getByRole("combobox", { name: "Buscar ciudad" });
+    await userEvent.type(input, "Santiago");
+    await canvas.findAllByRole("option");
+    await userEvent.tab();
+    await expect(input).not.toHaveFocus();
+    await expect(canvas.queryByRole("listbox")).not.toBeInTheDocument();
+    await expect(input).toHaveAttribute("aria-expanded", "false");
+    await userEvent.click(input);
+    await expect(canvas.getByRole("listbox")).toBeInTheDocument();
+  },
+};
+
+/** Al seguir escribiendo, los resultados anteriores se van: no se pueden elegir con el teclado. */
+export const SinResultadosViejos: Story = {
+  beforeEach() {
+    // La segunda busqueda nunca responde.
+    mocked(searchCity).mockImplementation((name) =>
+      name === "Santiago" ? Promise.resolve(cities) : new Promise(() => {}),
+    );
+  },
+  play: async ({ canvasElement, args }) => {
+    const canvas = within(canvasElement);
+    const input = canvas.getByRole("combobox", { name: "Buscar ciudad" });
+    await userEvent.type(input, "Santiago");
+    await canvas.findAllByRole("option");
+    await userEvent.type(input, " de");
+    await expect(canvas.queryByRole("option")).not.toBeInTheDocument();
+    await expect(await canvas.findByText("Buscando…")).toBeInTheDocument();
+    await userEvent.keyboard("{ArrowDown}{Enter}");
+    await expect(args.onSelect).not.toHaveBeenCalled();
+  },
+};
+
 /** Un nombre largo sin espacios debe partirse dentro del popover. */
 export const NombreLargo: Story = {
   beforeEach() {
