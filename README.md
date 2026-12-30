@@ -14,6 +14,7 @@ Search for a city and see its current weather, the next hours and the next 7 day
 - **Current weather**: temperature, condition, humidity, wind, and the city's local date and time.
 - **Next hours** and a **7-day forecast** with highs, lows and conditions.
 - **Details panel**: feels-like temperature, max UV index with its level, chance of rain, rain today, pressure, wind with direction and gusts, and air quality (AQI) on a visual scale.
+- **What to wear**: clothes and accessories for the next 12 hours (umbrella, raincoat, coat, scarf, sunscreen…), each with its reason.
 - **Sun arc**: sunrise, sunset and where the sun is right now, or when it rises tomorrow.
 - **Animated background** for nine scenes (clear, partly cloudy, cloudy, fog, drizzle, rain, sleet, snow and storm, with hail for codes 96 and 99), in day and night versions and with three intensity levels. It respects `prefers-reduced-motion`.
 
@@ -24,6 +25,7 @@ Search for a city and see its current weather, the next hours and the next 7 day
 - **Air quality as a separate request.** If it fails, the rest of the view still works and only that block shows the error.
 - **Cancelled requests.** Forecast and air quality requests use an `AbortController`, so switching cities quickly never paints an old city's data.
 - **Scenes from WMO codes.** [`src/weather/scenes.ts`](src/weather/scenes.ts) groups the WMO weather codes by how the sky looks, and picks the icon, intensity and day or night variant from there.
+- **Rule-based clothing advice.** [`src/weather/outfit.ts`](src/weather/outfit.ts) is a pure function that decides from temperature, rain, gusts and UV. In strong wind or storms it suggests a raincoat instead of an umbrella.
 - **Dev-only sky preview.** In development, `?code=<WMO>&time=night` forces the background so every scene can be checked without waiting for real weather (for example `?code=99&time=night`).
 
 ## Accessibility
@@ -35,7 +37,7 @@ Search for a city and see its current weather, the next hours and the next 7 day
 
 ## Storybook
 
-Each component has its stories: `SearchBar`, `CurrentWeather`, `HourlyStrip`, `DailyForecast`, `DetailsPanel`, `SunArc`, `WeatherIcon`, `WeatherBackground` and `Attribution`, plus a full-layout story. The stories use shared fixtures from [`src/stories/fixtures.ts`](src/stories/fixtures.ts), so they don't call the API.
+Each component has its stories: `SearchBar`, `CurrentWeather`, `HourlyStrip`, `DailyForecast`, `DetailsPanel`, `OutfitPanel`, `SunArc`, `WeatherIcon`, `WeatherBackground` and `Attribution`, plus a full-layout story. The stories use shared fixtures from [`src/stories/fixtures.ts`](src/stories/fixtures.ts), so they don't call the API.
 
 ```bash
 bun run storybook        # http://localhost:6006
@@ -57,7 +59,7 @@ bun run storybook        # http://localhost:6006
 src/
   api/          # Open-Meteo client (openMeteo.ts) and WMO code labels (weatherCodes.ts)
   components/   # UI components, each with its .stories.tsx
-  weather/      # scenes.ts: WMO code → background scene, intensity and icon
+  weather/      # scenes.ts: WMO code → background scene, intensity and icon; outfit.ts: forecast → what to wear
   lib/          # formatting helpers and the useNow hook
   stories/      # shared fixtures and the full-layout story
 public/         # favicon and link preview image (og.jpg)

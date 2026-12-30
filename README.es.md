@@ -14,6 +14,7 @@ Busca una ciudad y mira su clima actual, las próximas horas y los próximos 7 d
 - **Clima actual**: temperatura, condición, humedad, viento, y la fecha y hora local de la ciudad.
 - **Próximas horas** y **pronóstico de 7 días** con máximas, mínimas y condición.
 - **Panel de detalles**: sensación térmica, UV máximo con su nivel, probabilidad de lluvia, lluvia del día, presión, viento con dirección y ráfagas, y calidad del aire (AQI) en una escala visual.
+- **Qué llevar**: ropa y accesorios para las próximas 12 horas (paraguas, chubasquero, abrigo, bufanda, protector solar…), cada uno con su motivo.
 - **Arco del sol**: amanecer, atardecer y dónde está el sol ahora, o a qué hora amanece mañana.
 - **Fondo animado** para nueve escenas (despejado, parcialmente nublado, nublado, niebla, llovizna, lluvia, aguanieve, nieve y tormenta, con granizo en los códigos 96 y 99), en versión de día y de noche y con tres niveles de intensidad. Respeta `prefers-reduced-motion`.
 
@@ -24,6 +25,7 @@ Busca una ciudad y mira su clima actual, las próximas horas y los próximos 7 d
 - **Calidad del aire en una petición aparte.** Si falla, el resto de la vista sigue funcionando y solo ese bloque muestra el error.
 - **Peticiones canceladas.** Las peticiones de pronóstico y calidad del aire usan un `AbortController`, así que cambiar rápido de ciudad nunca pinta datos de una ciudad anterior.
 - **Escenas a partir de códigos WMO.** [`src/weather/scenes.ts`](src/weather/scenes.ts) agrupa los códigos WMO por cómo se ve el cielo y de ahí elige el ícono, la intensidad y la variante de día o de noche.
+- **Recomendaciones de ropa con reglas propias.** [`src/weather/outfit.ts`](src/weather/outfit.ts) es una función pura que decide a partir de la temperatura, la lluvia, las ráfagas y el UV. Con viento fuerte o tormenta recomienda chubasquero en vez de paraguas.
 - **Vista previa del cielo solo en desarrollo.** En desarrollo, `?code=<WMO>&time=night` fuerza el fondo para revisar cada escena sin esperar el clima real (por ejemplo `?code=99&time=night`).
 
 ## Accesibilidad
@@ -35,7 +37,7 @@ Busca una ciudad y mira su clima actual, las próximas horas y los próximos 7 d
 
 ## Storybook
 
-Cada componente tiene sus historias: `SearchBar`, `CurrentWeather`, `HourlyStrip`, `DailyForecast`, `DetailsPanel`, `SunArc`, `WeatherIcon`, `WeatherBackground` y `Attribution`, más una historia con el layout completo. Las historias usan datos de prueba compartidos en [`src/stories/fixtures.ts`](src/stories/fixtures.ts), así que no llaman a la API.
+Cada componente tiene sus historias: `SearchBar`, `CurrentWeather`, `HourlyStrip`, `DailyForecast`, `DetailsPanel`, `OutfitPanel`, `SunArc`, `WeatherIcon`, `WeatherBackground` y `Attribution`, más una historia con el layout completo. Las historias usan datos de prueba compartidos en [`src/stories/fixtures.ts`](src/stories/fixtures.ts), así que no llaman a la API.
 
 ```bash
 bun run storybook        # http://localhost:6006
@@ -57,7 +59,7 @@ bun run storybook        # http://localhost:6006
 src/
   api/          # cliente de Open-Meteo (openMeteo.ts) y nombres de los códigos WMO (weatherCodes.ts)
   components/   # componentes de UI, cada uno con su .stories.tsx
-  weather/      # scenes.ts: código WMO → escena de fondo, intensidad e ícono
+  weather/      # scenes.ts: código WMO → escena de fondo, intensidad e ícono; outfit.ts: pronóstico → qué llevar
   lib/          # funciones de formato y el hook useNow
   stories/      # datos de prueba compartidos y la historia del layout completo
 public/         # favicon e imagen de vista previa de enlaces (og.jpg)
